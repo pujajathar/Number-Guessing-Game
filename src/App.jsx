@@ -14,6 +14,12 @@ function App() {
   const [attempts, setAttempts] = useState(0);
   const [won, setWon] = useState(false);
 
+  const [isPlaying, setIsPlaying] = useState(true);
+
+  function handleExit() {
+  setIsPlaying(false);
+}
+
   function checkGuess() {
     const userGuess = Number(guess);
 
@@ -44,6 +50,17 @@ function App() {
     setMessage("Guess a number between 1 and 20!");
   }
 
+    if (!isPlaying) {
+        return (
+        <div className="game">
+        <h1>Thanks for playing! 👋</h1>
+        <button onClick={() => setIsPlaying(true)}>
+            Play Again
+        </button>
+        </div>
+    );
+  }
+
   return (
     <div className="game">
       <h1>🔢 Guess the Number!</h1>
@@ -68,6 +85,11 @@ function App() {
       <button onClick={playAgain}>
         Play Again
       </button>
+
+        <button onClick={handleExit}>
+        Exit Game
+      </button>
+      
     </div>
   );
 }
