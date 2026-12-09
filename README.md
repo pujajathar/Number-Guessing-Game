@@ -1,16 +1,66 @@
-# React + Vite
+# 🔢 Number Guessing Game
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple and interactive Number Guessing Game built using React, JavaScript, HTML, and CSS.
 
-Currently, two official plugins are available:
+## 🎮 About the Project
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The Number Guessing Game allows players to guess a randomly generated number between 1 and 20. The game provides hints to help players find the correct number.
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Random number generation between 1 and 20.
+- User input to submit guesses.
+- Hints for guesses that are too high or too low.
+- Attempt counter to track the number of guesses.
+- Winning message when the correct number is guessed.
+- Play Again button to start a new game.
+- Exit button to leave the game.
 
-## Expanding the ESLint configuration
+## 🛠️ Technologies Used
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React.js
+- JavaScript
+- HTML5
+- CSS3
+- Vite
+
+## 🚀 Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/pujajathar/Number-Guessing-Game
+```
+
+### 2. Navigate to the project folder
+
+```bash
+cd Number-Guessing-Game
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+Open the local URL provided in your terminal to play the game.
+
+## 📚 What I Learned
+
+- Using React useState to manage component state.
+- Handling user input with onChange.
+- Handling button clicks with onClick.
+- Implementing conditional rendering.
+- Using JavaScript conditional statements.
+- Styling React components with CSS.
+
+## 👩‍💻 Author - Puja J.
+
+Created a React project to practice JavaScript and React fundamentals.
