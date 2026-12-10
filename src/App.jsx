@@ -3,10 +3,10 @@ import { useState } from "react";
 import "./App.css";
 
 function App() {
+
   const [number, setNumber] = useState(
     Math.floor(Math.random() * 20) + 1
   );
-
   const [guess, setGuess] = useState("");
   const [message, setMessage] = useState(
     "Guess a number between 1 and 20!"
@@ -16,17 +16,44 @@ function App() {
 
   const [isPlaying, setIsPlaying] = useState(true);
 
+  const [difficulty, setDifficulty] = useState("Medium");
+
+  const ranges = {
+  Easy: 10,
+  Medium: 20,
+  Hard: 100
+};
+
   function handleExit() {
   setIsPlaying(false);
+}
+
+function handleDifficultyChange(level) {
+  setDifficulty(level);
+
+  const maxNumber = ranges[level];
+
+  setNumber(Math.floor(Math.random() * maxNumber) + 1);
+
+  setGuess("");
+  setAttempts(0);
+  setWon(false);
+  setMessage("Guess a number between 1 and " + maxNumber + "!");
 }
 
   function checkGuess() {
     const userGuess = Number(guess);
 
-    if (!guess || userGuess < 1 || userGuess > 20) {
-      setMessage("Enter a number between 1 and 20.");
-      return;
-    }
+    if (
+  !guess ||
+  userGuess < 1 ||
+  userGuess > ranges[difficulty]
+) {
+  setMessage(
+    `Enter a number between 1 and ${ranges[difficulty]}.`
+  );
+  return;
+}
 
     setAttempts(attempts + 1);
 
@@ -41,14 +68,18 @@ function App() {
 
     setGuess("");
   }
+function playAgain() {
+  const maxNumber = ranges[difficulty];
 
-  function playAgain() {
-    setNumber(Math.floor(Math.random() * 20) + 1);
-    setGuess("");
-    setAttempts(0);
-    setWon(false);
-    setMessage("Guess a number between 1 and 20!");
-  }
+  setNumber(Math.floor(Math.random() * maxNumber) + 1);
+  setGuess("");
+  setAttempts(0);
+  setWon(false);
+  setMessage(
+    `Guess a number between 1 and ${maxNumber}!`
+  );
+  setIsPlaying(true);
+}
 
     if (!isPlaying) {
         return (
@@ -65,14 +96,28 @@ function App() {
     <div className="game">
       <h1>🔢 Guess the Number!</h1>
 
-      <p>Pick a number between 1 and 20.</p>
+      <h3>Select Difficulty</h3>
 
-      <input
-        type="number"
-        value={guess}
-        onChange={(e) => setGuess(e.target.value)}
-        placeholder="Your guess"
-      />
+      <select
+        value={difficulty}
+        onChange={(e) => handleDifficultyChange(e.target.value)}
+        disabled={won}
+      >
+        <option value="Easy">Easy</option>
+        <option value="Medium">Medium</option>
+        <option value="Hard">Hard</option>
+      </select>
+
+      <p>Pick a number between 1 and {ranges[difficulty]}.</p>
+
+    <input
+      type="number"
+      min="1"
+      max={ranges[difficulty]}
+      value={guess}
+      onChange={(e) => setGuess(e.target.value)}
+      placeholder="Your guess"
+    />
 
       <button onClick={checkGuess} disabled={won}>
         Guess!
